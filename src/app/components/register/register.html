@@ -1,0 +1,105 @@
+<section class="min-h-screen bg-amber-50 flex items-start justify-center px-4 pt-35 pb-10 sm:items-center sm:py-24">
+
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-6 sm:p-8">
+
+    <h1 class="text-3xl sm:text-4xl font-bold text-center text-amber-900 mb-8">
+
+      Create Account ☕
+
+    </h1>
+
+    @if(message){
+
+      <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-5">
+
+        {{message}}
+
+      </div>
+
+    }
+
+    @if(success){
+
+      <div class="bg-green-100 text-green-700 p-3 rounded-lg mb-5">
+
+        {{success}}
+
+      </div>
+
+    }
+
+    <input
+      type="text"
+      placeholder="Full Name"
+      [(ngModel)]="fullName"
+      class="w-full border rounded-xl p-3 mb-4 focus:ring-2 focus:ring-amber-500">
+
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="email"
+      class="w-full border rounded-xl p-3 mb-4 focus:ring-2 focus:ring-amber-500">
+
+    <div class="relative mb-4">
+
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Password"
+        [(ngModel)]="password"
+        class="w-full border rounded-xl p-3 pr-12 focus:ring-2 focus:ring-amber-500">
+
+      <button
+        type="button"
+        (click)="showPassword=!showPassword"
+        class="absolute right-4 top-1/2 -translate-y-1/2">
+
+        {{showPassword ? '🙈' : '👁️'}}
+
+      </button>
+
+    </div>
+
+    <div class="relative mb-6">
+
+      <input
+        [type]="showConfirmPassword ? 'text':'password'"
+        placeholder="Confirm Password"
+        [(ngModel)]="confirmPassword"
+        class="w-full border rounded-xl p-3 pr-12 focus:ring-2 focus:ring-amber-500">
+
+      <button
+        type="button"
+        (click)="showConfirmPassword=!showConfirmPassword"
+        class="absolute right-4 top-1/2 -translate-y-1/2">
+
+        {{showConfirmPassword ? '🙈':'👁️'}}
+
+      </button>
+
+    </div>
+
+    <button
+      (click)="register()"
+      class="w-full bg-amber-600 hover:bg-amber-700 text-white py-3 rounded-xl font-semibold transition">
+
+      Register
+
+    </button>
+
+    <p class="text-center mt-6 text-gray-600">
+
+      Already have an account?
+
+      <a
+        routerLink="/login"
+        class="text-amber-700 font-bold hover:underline">
+
+        Login
+
+      </a>
+
+    </p>
+
+  </div>
+
+</section>

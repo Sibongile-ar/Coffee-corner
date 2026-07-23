@@ -1,0 +1,66 @@
+<section class="min-h-screen bg-amber-50 py-24 px-4 sm:px-6 lg:px-8">
+
+<div class="max-w-7xl mx-auto">
+
+<h1 class="text-4xl sm:text-5xl font-bold text-center mb-10 text-amber-900">
+      Premium Coffee Beans
+    </h1>
+
+    <p class="mt-3 text-gray-600 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
+      Discover our premium roasted coffee beans sourced from the world's finest coffee-growing regions. Perfect for brewing café-quality coffee at home.
+    </p>
+
+  </div>
+
+  <!-- Products Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
+
+    @for (coffee of coffees; track coffee.id) {
+
+      <div
+        class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition duration-300 flex flex-col">
+
+        <img
+          [src]="coffee.image"
+          [alt]="coffee.name"
+          class="w-full h-56 sm:h-64 object-cover">
+
+        <div class="p-5 flex flex-col flex-grow">
+
+          <h2 class="text-xl sm:text-2xl font-bold text-amber-900">
+            {{ coffee.name }}
+          </h2>
+
+          <p class="text-gray-600 mt-3 text-sm sm:text-base flex-grow">
+            {{ coffee.description }}
+          </p>
+
+          <div class="flex justify-between items-center mt-5">
+
+            <span class="font-bold text-xl sm:text-2xl text-amber-700">
+              R{{ coffee.price }}
+            </span>
+
+            <span class="text-yellow-500 font-semibold">
+              ⭐ {{ coffee.rating }}
+            </span>
+
+          </div>
+
+          <button
+            (click)="addToCart(coffee)"
+            class="mt-6 w-full bg-amber-600 hover:bg-amber-700 active:scale-95 text-white py-3 rounded-xl font-semibold transition">
+
+             Add to Cart
+
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

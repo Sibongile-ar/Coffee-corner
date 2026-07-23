@@ -1,0 +1,67 @@
+<section class="min-h-screen bg-amber-50 flex items-start justify-center px-4 pt-38 pb-10 sm:items-center sm:py-24">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-6 sm:p-8">
+
+    <h1 class="text-3xl sm:text-4xl font-bold text-center text-amber-900 mb-8">
+      Welcome Back 
+    </h1>
+
+    @if(message){
+
+      <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-5">
+        {{message}}
+      </div>
+
+    }
+
+    <!-- Email -->
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="email"
+      class="w-full border rounded-xl p-3 mb-5 focus:outline-none focus:ring-2 focus:ring-amber-500">
+
+    <!-- Password -->
+    <div class="relative mb-6">
+
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Password"
+        [(ngModel)]="password"
+        class="w-full border rounded-xl p-3 pr-12 focus:outline-none focus:ring-2 focus:ring-amber-500">
+
+      <button
+        type="button"
+        (click)="showPassword = !showPassword"
+        class="absolute right-4 top-1/2 -translate-y-1/2">
+
+        {{showPassword ? '🙈' : '👁️'}}
+
+      </button>
+
+    </div>
+
+    <button
+      (click)="login()"
+      class="w-full bg-amber-600 hover:bg-amber-700 text-white py-3 rounded-xl font-semibold transition">
+
+      Login
+
+    </button>
+
+    <p class="text-center mt-6 text-gray-600">
+
+      Don't have an account?
+
+      <a
+        routerLink="/register"
+        class="text-amber-700 font-bold hover:underline">
+
+        Register
+
+      </a>
+
+    </p>
+
+  </div>
+
+</section>

@@ -1,0 +1,27 @@
+input{
+
+transition:.3s;
+
+}
+
+input:focus{
+
+outline:none;
+
+border-color:#92400e;
+
+box-shadow:0 0 10px rgba(146,64,14,.3);
+
+}
+
+button{
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-2px);
+
+}
